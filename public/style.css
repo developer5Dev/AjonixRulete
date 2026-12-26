@@ -1,0 +1,97 @@
+:root { --green: #009900; --black: #050805; --panel: #0e140e; --line: #1d2e1d; --text: #e8f5e8; --muted: #8aa58a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--black); color: var(--text); font: 16px system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 2px solid var(--green); }
+.logo { font-size: 24px; font-weight: 800; }
+.logo span, h1 { color: var(--green); }
+main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+button, input, textarea, select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+button { cursor: pointer; transition: .2s; }
+button:hover { border-color: var(--green); box-shadow: 0 0 12px #00990066; }
+button:disabled { opacity: .4; cursor: default; }
+input:focus, textarea:focus { outline: 2px solid var(--green); }
+.primary, nav button.active { background: var(--green); border-color: var(--green); color: #000; font-weight: 700; }
+.danger { border-color: #a33; }
+.link { background: none; border: 0; color: var(--green); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+.narrow { max-width: 420px; margin-inline: auto; text-align: center; }
+form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+.row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.muted { color: var(--muted); font-size: 14px; }
+.status { color: var(--green); font-weight: 600; }
+.code { font-size: 28px; letter-spacing: 3px; color: var(--green); }
+.stage { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+#videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; align-content: start; }
+.tile { position: relative; background: #000; border: 2px solid var(--green); border-radius: 14px; overflow: hidden; aspect-ratio: 4/3; }
+.tile video { width: 100%; height: 100%; object-fit: cover; }
+.tile span { position: absolute; left: 8px; bottom: 8px; background: #000b; padding: 3px 9px; border-radius: 8px; }
+#me { transform: scaleX(-1); }
+aside { display: flex; flex-direction: column; height: 380px; }
+aside input { flex: 1; min-width: 0; }
+#messages { flex: 1; overflow-y: auto; word-break: break-word; }
+.person { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.person b { flex: 1; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--green); background: #000; }
+.avatar.big { width: 110px; height: 110px; }
+progress { width: 100%; height: 14px; accent-color: var(--green); }
+.board { display: grid; grid-template-columns: repeat(3, 64px); gap: 6px; }
+.board button { height: 64px; font-size: 28px; color: var(--green); }
+#toast { position: fixed; right: 16px; bottom: 16px; z-index: 9; background: var(--green); color: #000; font-weight: 600; padding: 12px 18px; border-radius: 12px; }
+@media (max-width: 760px) { .stage { grid-template-columns: 1fr; } aside { height: 260px; } }
+
+/* ---------- экран звонка без прокрутки ---------- */
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+main { flex: 1; min-height: 0; width: 100%; max-width: none; overflow-y: auto; padding: 12px; }
+#call { height: 100%; min-height: 360px; display: flex; flex-direction: column; gap: 8px; }
+#call > * { margin: 0; }
+.stage { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: minmax(0, 1fr); gap: 10px; }
+#videos { min-height: 0; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); align-content: stretch; }
+.tile { aspect-ratio: auto; min-height: 0; }
+.tile video { position: absolute; inset: 0; }
+.tile span { z-index: 1; }
+#videos:has(.tile:only-child)::after { content: "Собеседник"; display: grid; place-items: center; border: 2px dashed var(--line); border-radius: 14px; color: var(--muted); }
+aside { height: auto; min-height: 0; }
+aside.card { padding: 10px; }
+aside form { margin: 0; flex-wrap: nowrap; }
+.toolbar input { width: 140px; }
+#people .person { border: 0; padding: 0; }
+#people select { padding: 8px; }
+#game { position: fixed; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); max-height: 90vh; overflow: auto; text-align: center; border-color: var(--green); box-shadow: 0 0 30px #000; }
+#game .board { justify-content: center; margin-bottom: 10px; }
+
+/* ---------- телефон ---------- */
+@media (max-width: 760px) {
+    header { padding: 8px; gap: 6px; }
+    .logo { font-size: 20px; }
+    nav { display: flex; width: 100%; gap: 4px; }
+    nav button { flex: 1; padding: 8px 2px; font-size: 13px; }
+    main { padding: 8px; }
+    #call { gap: 6px; min-height: 460px; }
+    .row { gap: 6px; }
+    #call button, #call input { padding: 8px 10px; font-size: 14px; }
+    #call input { font-size: 16px; }
+    .toolbar > * { flex: 1; }
+    .toolbar input { width: 90px; min-width: 0; }
+    #ageNote, .status { font-size: 13px; }
+    #ageNote:empty { display: none; }
+    .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 130px; }
+    #videos { grid-template-columns: 1fr; gap: 6px; }
+    #videos:has(.tile:nth-child(3)) { grid-template-columns: 1fr 1fr; }
+    aside { height: auto; }
+    .media > * { flex: 1; }
+    #people .avatar { display: none; }
+    #people b { flex-basis: 100%; }
+    #people button, #people select { flex: 1; }
+}
+/* телефон: больше места для видео */
+@media (max-width: 760px) {
+    .stage { grid-template-rows: minmax(0, 1fr) 96px; }
+    aside.card { padding: 6px; }
+    aside input, aside button { padding: 6px 8px; }
+    #messages p { margin: 2px 0; font-size: 14px; }
+    #people .person { flex-wrap: nowrap; gap: 4px; }
+    #people b { display: none; }
+    #call #people button, #people select { min-width: 0; padding: 6px 2px; font-size: 12px; height: 36px; }
+    #call .media button { padding: 6px; }
+}

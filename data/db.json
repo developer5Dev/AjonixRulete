@@ -1,0 +1,34 @@
+{
+  "users": {
+    "b17b904b0089da21": {
+      "id": "b17b904b0089da21",
+      "login": "ajonix_2001",
+      "name": "Ajonix",
+      "birthdate": "2001-11-09",
+      "salt": "02b653307eb08327d0943de98ce99d8a",
+      "password": "d3bb09350bcd263459a3de5c08f70bc39d0c1679dfe669e6430f6912f9fa1cfc065da659d51677db0d3a0d7dd7f4ff179b2fa62e5e084eb74a8ff512a7af59d9",
+      "code": "CDDDED4C",
+      "about": "",
+      "avatar": "",
+      "xp": 1,
+      "ageVerified": true,
+      "banned": false,
+      "friends": [],
+      "requests": [],
+      "blocked": [],
+      "likesGiven": {},
+      "records": {
+        "quiz": 3
+      },
+      "gameDay": "2026-12-26",
+      "gameXpToday": 1
+    }
+  },
+  "sessions": {
+    "f18522d05492c124f21fe193868e847dec9867543b65691c876b8ffab6a5d92c": {
+      "userId": "b17b904b0089da21",
+      "expires": 1800877746717
+    }
+  },
+  "reports": []
+}

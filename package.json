@@ -1,0 +1,17 @@
+{
+  "name": "ajonix-rulete",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "admin": "node admin.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "pg": "^8.23.1",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

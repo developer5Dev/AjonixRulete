@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AjonixRulete</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">Ajonix<span>Rulete</span></div>
+    <nav id="nav" hidden>
+        <button data-tab="call">Звонок</button>
+        <button data-tab="friends">Друзья</button>
+        <button data-tab="games">Игры</button>
+        <button data-tab="profile">Профиль</button>
+        <button id="logout">Выйти</button>
+    </nav>
+</header>
+<div id="toast" hidden></div>
+
+<main>
+    <section id="auth" class="card narrow" hidden>
+        <h1>ARulete</h1>
+        <p class="muted">Бесплатные видеозвонки</p>
+        <form id="authForm">
+            <input name="login" placeholder="Логин" autocomplete="username" required>
+            <input name="password" type="password" placeholder="Пароль (от 8 символов)" autocomplete="current-password" required>
+            <div id="regFields" hidden>
+                <input name="name" placeholder="Имя">
+                <label>Дата рождения <input name="birthdate" type="date"></label>
+                <p class="muted">До 18 лет доступны только звонки с друзьями. Указывайте настоящую дату.</p>
+            </div>
+            <button class="primary" id="authSubmit">Войти</button>
+        </form>
+        <button class="link" id="authSwitch">Нет аккаунта? Регистрация</button>
+    </section>
+
+    <section id="call" hidden>
+        <p id="ageNote" class="muted"></p>
+        <div class="row toolbar">
+            <button class="primary" id="find">Старт</button>
+            <button id="next" hidden>Дальше</button>
+            <button id="create">Комната для друзей</button>
+            <input id="roomInput" placeholder="Код комнаты" maxlength="8">
+            <button id="join">Войти</button>
+            <button class="danger" id="stop" hidden>Стоп</button>
+        </div>
+        <p id="status" class="status">Нажмите кнопку, чтобы начать</p>
+        <div class="stage">
+            <div id="videos">
+                <div class="tile"><video id="me" autoplay playsinline muted></video><span>Вы</span></div>
+            </div>
+            <aside class="card">
+                <div id="messages"></div>
+                <form id="chatForm" class="row"><input id="chatInput" placeholder="Сообщение" maxlength="500"><button>➤</button></form>
+            </aside>
+        </div>
+        <div class="row media">
+            <button id="mic">Микрофон: вкл</button>
+            <button id="cam">Камера: вкл</button>
+        </div>
+        <div id="people"></div>
+        <div id="game" class="card" hidden></div>
+    </section>
+
+    <section id="friends" hidden>
+        <div class="card">
+            <h2>Мой код друга</h2>
+            <p class="code" id="myCode"></p>
+            <form id="addForm" class="row"><input id="friendCode" placeholder="Код друга" required><button class="primary">Добавить</button></form>
+            <p class="muted">Давайте код только тем, кого знаете в жизни.</p>
+        </div>
+        <div class="card"><h2>Заявки</h2><div id="requests"></div></div>
+        <div class="card"><h2>Друзья</h2><div id="friendList"></div></div>
+    </section>
+
+    <section id="games" hidden>
+        <div class="card narrow">
+            <h2>Быстрый счёт</h2>
+            <p class="muted">30 секунд. Каждые 3 очка = 1 XP (до 5 XP за игру, максимум 50 XP за игры в день).</p>
+            <p id="quizInfo" class="status"></p>
+            <p id="quizQuestion" class="code"></p>
+            <form id="quizForm" class="row" hidden><input id="quizAnswer" type="number" required><button>Ответить</button></form>
+            <button class="primary" id="quizStart">Играть</button>
+        </div>
+        <p class="muted">Крестики-нолики и «Камень, ножницы, бумага» играются прямо в звонке.</p>
+    </section>
+
+    <section id="profile" hidden>
+        <div class="card narrow">
+            <img id="avatar" class="avatar big" alt="">
+            <h2 id="level"></h2>
+            <progress id="bar"></progress>
+            <p class="muted" id="xpText"></p>
+            <form id="profileForm">
+                <input name="name" placeholder="Имя" required>
+                <textarea name="about" placeholder="О себе" maxlength="200"></textarea>
+                <label>Аватар <input type="file" id="avatarFile" accept="image/*"></label>
+                <button class="primary">Сохранить</button>
+            </form>
+        </div>
+        <div class="card narrow">
+            <h2>Безопасность</h2>
+            <form id="passwordForm">
+                <input name="oldPassword" type="password" placeholder="Старый пароль" required>
+                <input name="newPassword" type="password" placeholder="Новый пароль" required>
+                <button>Сменить пароль</button>
+            </form>
+            <form id="deleteForm">
+                <input name="password" type="password" placeholder="Пароль для удаления" required>
+                <button class="danger">Удалить аккаунт</button>
+            </form>
+        </div>
+    </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
